@@ -1,6 +1,5 @@
 const verificaAuth = (req, res, next) => {
-    const auth = false;
-    if(auth) {
+    if(req.session && req.session.user || req.isAuthenticated) {
         next()
     } else {
         res.redirect('/');

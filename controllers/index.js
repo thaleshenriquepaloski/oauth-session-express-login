@@ -26,12 +26,24 @@ exports.login = async (req, res, next) => {
     const {email, password} = req.body;
     const user = await User.findOne({email, password});
     try {
-        if(user) return res.redirect('/members');
+        if(user) {
+            req.session.user = user
+            return res.redirect('/members')
+        };
         return res.redirect('/');
     } catch (error) {
         console.log(error);
         res.redirect('/');
     }
+}
+
+exports.logout = (req, res, next) => {
+    req.session.destroy((erro) => {
+        if(erro) {
+            console.log(erro)
+        }
+        res.redirect('/');
+    });
 }
 
 exports.showMembersPage = (req, res) => {
